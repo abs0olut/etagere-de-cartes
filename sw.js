@@ -1,6 +1,6 @@
 /* Hors ligne. Change VERSION à chaque mise en ligne. */
-const VERSION = 'etagere-3';
-const FICHIERS = ['./', 'index.html', 'stockage.js', 'catalogue.js', 'scan.js', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
+const VERSION = 'etagere-4';
+const FICHIERS = ['./', 'index.html', 'stockage.js', 'visuels.js', 'images/adn.webp', 'images/arc.webp', 'images/balance.webp', 'images/ballon.webp', 'images/bouclier.webp', 'images/boule.webp', 'images/but.webp', 'images/cadeau.webp', 'images/cadenas.webp', 'images/choc.webp', 'images/comete.webp', 'images/coupe.webp', 'images/couronne.webp', 'images/dragon.webp', 'images/eclair.webp', 'images/eclats.webp', 'images/epees.webp', 'images/etoile.webp', 'images/fete.webp', 'images/feu.webp', 'images/feuille.webp', 'images/fleur.webp', 'images/flocon.webp', 'images/gemme.webp', 'images/glacon.webp', 'images/lune.webp', 'images/masques.webp', 'images/medaille.webp', 'images/nuage.webp', 'images/planete.webp', 'images/pousse.webp', 'images/rameau.webp', 'images/ruban.webp', 'images/sablier.webp', 'images/soleil.webp', 'images/spirale.webp', 'images/trefle.webp', 'images/vague.webp', 'images/volcan.webp', 'catalogue.js', 'scan.js', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('etagere-') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
