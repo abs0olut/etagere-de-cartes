@@ -1,5 +1,5 @@
 /* Hors ligne. Change VERSION à chaque mise en ligne. */
-const VERSION = 'etagere-1';
+const VERSION = 'etagere-2';
 const FICHIERS = ['./', 'index.html', 'stockage.js', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('etagere-') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())));
